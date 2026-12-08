@@ -83,6 +83,166 @@ window.CAMPAIGN = {
       ],
       signoff: ['With gratitude,', 'Linda Hamilton', 'Executive Director', 'ANCA Redlands']
     },
+    // Dec 20 to 31: this section follows the 12 Days of Resilience. A link with utm_content=day-NN (from an email or post) shows that day.
+    // Otherwise the day follows the Pacific date. Linda's Giving Tuesday letter moves behind a fold. After graceDays past the last day the page returns to normal.
+    daily: {
+      enabled: true,
+      start: '2026-12-20',
+      days: 12,
+      graceDays: 7,
+      imageBase: 'assets/12days/day-',
+      foldLabel: 'Read Linda\u2019s Giving Tuesday letter',
+      entries: {
+            "1": {
+              "date": "Dec. 20",
+              "title": "12 Days of Resilience",
+              "sub": "Ten building blocks. One stronger community.",
+              "body": [
+                "As the year comes to a close, I’m thinking about what helps a community face an uncertain future. Climate change brings real challenges, from extreme heat and drought to powerful storms and emergencies. But resilience grows through the connections we build with one another.",
+                "For the next twelve days, ANCA Redlands will share ten building blocks for a climate-resilient community, and a small action each of us can take. One neighbor checking on another may seem simple. Together, those connections help make Redlands safer, stronger, and more caring.",
+                "I hope you’ll follow along, try an action, and help us carry this work into 2027. Your year-end gift will support ANCA’s work to build resilience neighborhood by neighborhood."
+              ],
+              "cta": "Give to ANCA Redlands",
+              "alt": "12 Days of Resilience: the ten building blocks of a climate-resilient community, all lit.",
+              "signoff": "With gratitude,",
+              "letter": true
+            },
+            "2": {
+              "date": "Dec. 21",
+              "title": "Grow local. Share more.",
+              "sub": "A resilient community keeps good food close to home.",
+              "body": [
+                "Gardens, local growers, and neighbors who share what they grow can make our food system more connected and less vulnerable to disruptions far away. Every local purchase and every shared harvest helps strengthen those ties."
+              ],
+              "cta": "Support neighborhood resilience",
+              "alt": "Day 2: Grow local. Share more. The Local, Sustainable Food System block is highlighted.",
+              "action": "Buy one item from a local grower or farmers market, or start planning a spring garden.",
+              "block": "Local, Sustainable Food System"
+            },
+            "3": {
+              "date": "Dec. 22",
+              "title": "Every drop adds up.",
+              "sub": "Water is precious, and every saved drop matters.",
+              "body": [
+                "Drought and a changing climate put pressure on the water we all depend on. Small household steps, repeated across a neighborhood, can add up to meaningful conservation."
+              ],
+              "cta": "Help ANCA build a more resilient Redlands",
+              "alt": "Day 3: Every drop adds up. The Sustained Water Conservation block is highlighted.",
+              "action": "Check a faucet or sprinkler for leaks, or try a two-minute shower.",
+              "block": "Sustained Water Conservation"
+            },
+            "4": {
+              "date": "Dec. 23",
+              "title": "Make room for life.",
+              "sub": "A resilient neighborhood makes room for nature.",
+              "body": [
+                "Native plants, birds, and pollinators help keep local ecosystems healthy through heat and drought. Even a small yard or balcony can offer food and shelter."
+              ],
+              "cta": "Support the work of building resilience together",
+              "alt": "Day 4: Make room for life. The Protection of Biodiversity block is highlighted.",
+              "action": "Choose one native plant for your yard or balcony.",
+              "block": "Protection of Biodiversity"
+            },
+            "5": {
+              "date": "Dec. 24",
+              "title": "Prepared neighbors are stronger neighbors.",
+              "sub": "In an emergency, knowing your neighbors can make a difference.",
+              "body": [
+                "A plan is more useful when people know who may need help, how to share information, and where to turn. Through Map Your Neighborhood, 87 Redlands neighborhoods have taken steps to prepare together."
+              ],
+              "cta": "Help ANCA strengthen neighborhood preparedness",
+              "alt": "Day 5: Prepared neighbors are stronger neighbors. The Neighborhoods Prepared for Disaster block is highlighted.",
+              "action": "Learn the names of the neighbors on either side of you. Ask yourself: How would we check on one another after a disaster?",
+              "block": "Neighborhoods Prepared for Disaster"
+            },
+            "6": {
+              "date": "Dec. 25",
+              "title": "Keep community close.",
+              "sub": "A local purchase can help your community thrive.",
+              "body": [
+                "When we support local shops and makers, more of our spending stays close to home, supporting the people and businesses that make Redlands special."
+              ],
+              "cta": "Invest in a more resilient community",
+              "alt": "Day 6: Keep community close. The Localized Economy block is highlighted.",
+              "action": "Choose a gift from a local shop or maker the next time you shop.",
+              "block": "Localized Economy"
+            },
+            "7": {
+              "date": "Dec. 26",
+              "title": "Small steps. Less waste.",
+              "sub": "Using less energy can ease bills and reduce carbon pollution.",
+              "body": [
+                "Small improvements in homes and businesses, from efficient lighting to better insulation, can add up across a community."
+              ],
+              "cta": "Help ANCA keep local climate action moving",
+              "alt": "Day 7: Small steps. Less waste. The Energy Efficient Homes and Businesses block is highlighted.",
+              "action": "Switch one bulb to LED, unplug an idle device, or remember to turn off lights when you leave a room.",
+              "block": "Energy Efficient Homes & Businesses"
+            },
+            "8": {
+              "date": "Dec. 27",
+              "title": "A caring community checks in.",
+              "sub": "Community resilience includes caring for one another’s health.",
+              "body": [
+                "Heat waves, wildfire smoke, and other disruptions can make it harder to get the care we need. A check-in can help a neighbor feel seen, and help us notice when someone may need support."
+              ],
+              "cta": "Support a community where care reaches everyone",
+              "alt": "Day 8: A caring community checks in. The Localized Accessible Health Care block is highlighted.",
+              "action": "Think of a neighbor who might have trouble getting care. If it feels right, check in.",
+              "block": "Localized Accessible Health Care"
+            },
+            "9": {
+              "date": "Dec. 28",
+              "title": "Fix it. Use it again.",
+              "sub": "Repairing and reusing keeps useful things in use.",
+              "body": [
+                "The best waste is what we never create. Repairing an item can save money, keep it out of the landfill, and connect us with people who know how to fix things."
+              ],
+              "cta": "Help ANCA grow practical, community-centered solutions",
+              "alt": "Day 9: Fix it. Use it again. The Zero Waste Community block is highlighted.",
+              "action": "Repair or reuse one item, or plan to bring something to ANCA’s Repair Café on Jan. 23.",
+              "block": "Zero Waste Community"
+            },
+            "10": {
+              "date": "Dec. 29",
+              "title": "One trip can make a difference.",
+              "sub": "How we get around can help shape a healthier neighborhood.",
+              "body": [
+                "Walking, biking, carpooling, and public transit can reduce emissions and bring more life to our streets. One trip at a time, we can make lower-carbon choices more familiar."
+              ],
+              "cta": "Support climate action that starts close to home",
+              "alt": "Day 10: One trip can make a difference. The Low Carbon Transportation block is highlighted.",
+              "action": "Walk or bike for one trip you’d usually drive.",
+              "block": "Low Carbon Transportation"
+            },
+            "11": {
+              "date": "Dec. 30",
+              "title": "More shade. Safer streets.",
+              "sub": "Shade can help a neighborhood face dangerous heat.",
+              "body": [
+                "Trees, cooler surfaces, and shaded streets can make hot days safer and more comfortable, and may help reduce energy bills."
+              ],
+              "cta": "Help build a cooler, more resilient Redlands",
+              "alt": "Day 11: More shade. Safer streets. The Cooling Strategies for Homes and Neighborhoods block is highlighted.",
+              "action": "Notice where your block lacks shade. Talk with a neighbor about what could help.",
+              "block": "Cooling Strategies for Homes & Neighborhoods"
+            },
+            "12": {
+              "date": "Dec. 31",
+              "title": "Thank you for building resilience with us",
+              "sub": "Carry this work into 2027.",
+              "body": [
+                "Thank you for following ANCA Redlands’ 12 Days of Resilience and for the many ways you care for this community. Resilience is built through practical steps, shared knowledge, and neighbors looking out for one another.",
+                "As we prepare to welcome 2027, I hope you’ll help ANCA continue this work, from disaster preparedness and local food resilience to repair, conservation, and stronger neighborhood connections. Your year-end gift will help carry these efforts forward.",
+                "If you’ve already given, thank you. If you haven’t yet, please consider making a gift today, and sharing this campaign with a neighbor. Together, we can give Redlands a stronger foundation for the year ahead."
+              ],
+              "cta": "Make your year-end gift",
+              "alt": "Thank you for building resilience with us. Carry this work into 2027. The ten building blocks, all lit.",
+              "signoff": "With appreciation,",
+              "letter": true
+            }
+          },
+    },
     paragraphs: [
       'In ANCA\u2019s first four years, we have already demonstrated what neighbors working together can accomplish. Now, in our fifth year, with your help, we\u2019re ready to build on that progress.',
       'Together we can build community resilience not just to survive what\u2019s ahead, but to create a healthier, safer, and more connected community.'
@@ -175,7 +335,15 @@ window.CAMPAIGN = {
 
   footer: {
     taxLine: 'ANCA Redlands is a 501(c)(3) nonprofit.',
-    note: 'Gifts are processed by Zeffy.'
+    note: ''
+  },
+
+  // Zeffy tip note. The short hint shows under the Give buttons and links to the full note in the footer.
+  tip: {
+    hint: 'Zeffy asks for an optional tip.',
+    link: 'See how to skip it.',
+    title: 'A note about Zeffy\u2019s optional tip.',
+    note: 'Gifts are processed by Zeffy, which asks donors for an optional tip. To skip it, choose Other. A Contribution field will appear. Enter 0 in that box. No extra amount will be charged.'
   },
 
   // Optional visit counting without cookies. Paste a GoatCounter site code to turn on.

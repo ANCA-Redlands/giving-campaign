@@ -75,6 +75,40 @@
     return e ? 'mailto:' + e : '';
   }
 
+  function tipHint() {
+    var t = C.tip || {};
+    if (!t.hint) { return null; }
+    var p = el('p', { class: 'tip-hint' });
+    p.appendChild(document.createTextNode(t.hint + ' '));
+    if (t.link && t.note) { p.appendChild(el('a', { href: '#tip-note', text: t.link })); }
+    return p;
+  }
+  function blockEl(b) {
+    if (b.list) { var ul = el('ul'); b.list.forEach(function (t) { ul.appendChild(el('li', { text: t })); }); return ul; }
+    return el('p', { text: b.p });
+  }
+  function signEl(lines) {
+    var sg = el('p', { class: 'sign' });
+    lines.forEach(function (line, i) { if (i) { sg.appendChild(document.createElement('br')); } sg.appendChild(document.createTextNode(line)); });
+    return sg;
+  }
+  function daysBetween(a, b) {
+    var pa = a.split('-'), pb = b.split('-');
+    return Math.round((Date.UTC(+pb[0], +pb[1] - 1, +pb[2]) - Date.UTC(+pa[0], +pa[1] - 1, +pa[2])) / 86400000);
+  }
+  // Which day of the 12 Days to show, or 0 for none. A day tag in the link wins over the date.
+  function pickDay(D) {
+    if (!D || !D.enabled) { return 0; }
+    var last = addDays(D.start, D.days - 1);
+    var m = /^day-?(\d{1,2})/.exec((qs.get('utm_content') || qs.get('day') || '').toLowerCase());
+    if (m) {
+      var n = +m[1];
+      if (n >= 1 && n <= D.days && today <= addDays(last, D.graceDays || 0)) { return n; }
+    }
+    if (today >= D.start && today <= last) { return daysBetween(D.start, today) + 1; }
+    return 0;
+  }
+
   /* ---------- build page ---------- */
   var app = document.getElementById('app');
   app.innerHTML = ''; // replace static crawler fallback
@@ -123,6 +157,7 @@
     el('h1', { text: theme.headline || '' }),
     el('p', { class: 'sub', text: theme.subline || '' }),
     heroBtns,
+    tipHint(),
     C.heroNote ? el('p', { class: 'hero-note', text: C.heroNote }) : null
   ]);
 
@@ -141,14 +176,43 @@
   var need = C.need || {};
   var needParas = (need.paragraphs || []).filter(Boolean);
   var L = need.letter;
-  if (L && L.enabled && L.blocks && L.blocks.length) {
+  var DL = need.daily;
+  var dayN = pickDay(DL);
+  var dayE = dayN && DL.entries ? DL.entries[dayN] : null;
+  if (dayE && L && L.blocks && L.blocks.length) {
+    // 12 Days of Resilience: this section follows the day of resilience. Linda's Giving Tuesday letter stays available behind a fold.
+    var sd = section('need', 'alt', need.heading || 'Why we\u2019re asking');
+    var copy = el('div', { class: 'daily-copy' }, [
+      el('div', { class: 'daily-kicker', text: '12 Days of Resilience \u00b7 Day ' + dayN + ' of ' + DL.days + ' \u00b7 ' + dayE.date }),
+      el('h3', { text: dayE.title }),
+      dayE.block ? el('p', { class: 'daily-block', text: dayE.block }) : (dayE.sub ? el('p', { class: 'daily-block', text: dayE.sub }) : null)
+    ]);
+    var dprose = el('div', { class: 'prose' + (dayE.letter ? ' letter' : '') });
+    (dayE.body || []).forEach(function (t) { dprose.appendChild(el('p', { text: t })); });
+    if (dayE.signoff) { dprose.appendChild(signEl([dayE.signoff, 'Linda Hamilton', 'Executive Director, ANCA Redlands'])); }
+    copy.appendChild(dprose);
+    if (dayE.action) {
+      copy.appendChild(el('div', { class: 'action-box' }, [el('b', { text: 'Try this' }), document.createTextNode(' ' + dayE.action)]));
+    }
+    var dbtn = giveButton('primary', dayE.cta || 'Give today', 'phase', 'page-day-' + pad(dayN));
+    if (dbtn) { copy.appendChild(el('div', { class: 'letter-cta' }, [dbtn, tipHint()])); }
+    var dkids = [copy];
+    if (DL.imageBase) {
+      dkids.push(el('figure', { class: 'daily-fig' }, [el('img', { src: DL.imageBase + pad(dayN) + '.png', alt: dayE.alt || '', width: '1200', height: '1200', loading: 'lazy' })]));
+    }
+    sd.wrap.appendChild(el('div', { class: 'daily' }, dkids));
+    var fold = el('details', { class: 'letter-more daily-letter' });
+    fold.appendChild(el('summary', { text: DL.foldLabel || 'Read the full letter' }));
+    var fbox = el('div', { class: 'prose letter' });
+    L.blocks.forEach(function (b) { fbox.appendChild(blockEl(b)); });
+    if (L.signoff && L.signoff.length) { fbox.appendChild(signEl(L.signoff)); }
+    fold.appendChild(fbox);
+    sd.wrap.appendChild(fold);
+    main.appendChild(sd.node); addNav('need', 'Why we ask');
+  } else if (L && L.enabled && L.blocks && L.blocks.length) {
     // Giving Tuesday letter: opening shown, the rest folds behind "Read the full letter".
     var sl = section('need', 'alt', need.heading || 'Why we\u2019re asking');
     var lbox = el('div', { class: 'prose letter' });
-    var blockEl = function (b) {
-      if (b.list) { var ul = el('ul'); b.list.forEach(function (t) { ul.appendChild(el('li', { text: t })); }); return ul; }
-      return el('p', { text: b.p });
-    };
     var cut = L.visibleBlocks || 3;
     L.blocks.slice(0, cut).forEach(function (b) { lbox.appendChild(blockEl(b)); });
     var rest = L.blocks.slice(cut);
@@ -156,16 +220,12 @@
       var det = el('details', { class: 'letter-more' });
       det.appendChild(el('summary', { text: L.moreLabel || 'Read the full letter' }));
       rest.forEach(function (b) { det.appendChild(blockEl(b)); });
-      if (L.signoff && L.signoff.length) {
-        var sg = el('p', { class: 'sign' });
-        L.signoff.forEach(function (line, i) { if (i) { sg.appendChild(document.createElement('br')); } sg.appendChild(document.createTextNode(line)); });
-        det.appendChild(sg);
-      }
+      if (L.signoff && L.signoff.length) { det.appendChild(signEl(L.signoff)); }
       lbox.appendChild(det);
     }
     sl.wrap.appendChild(lbox);
     var lcta = giveButton('primary', L.button || 'Give today', 'phase');
-    if (lcta) { sl.wrap.appendChild(el('div', { class: 'letter-cta' }, [lcta])); }
+    if (lcta) { sl.wrap.appendChild(el('div', { class: 'letter-cta' }, [lcta, tipHint()])); }
     main.appendChild(sl.node); addNav('need', 'Why we ask');
   } else if (needParas.length) {
     var sn = section('need', 'alt', need.heading || 'Why we\u2019re asking');
@@ -208,6 +268,7 @@
     var gridCls = cards.length === 2 ? 'grid2' : 'grid3';
     var g = el('div', { class: gridCls }); cards.forEach(function (c) { g.appendChild(c); });
     sw.wrap.appendChild(g);
+    sw.wrap.appendChild(tipHint());
     main.appendChild(sw.node); addNav('give', 'Ways to give');
   }
 
@@ -344,9 +405,11 @@
   [['facebook', 'Facebook'], ['instagram', 'Instagram'], ['linkedin', 'LinkedIn']].forEach(function (p) {
     if (soc[p[0]]) { socKids.push(el('a', { href: soc[p[0]], rel: 'noopener', text: p[1] })); }
   });
-  if (socKids.length) { var sd = el('div', { class: 'social' }); socKids.forEach(function (k) { sd.appendChild(k); }); col3.appendChild(el('br')); col3.appendChild(sd); }
+  if (socKids.length) { var sd = el('div', { class: 'social' }); socKids.forEach(function (k) { sd.appendChild(k); }); if (f.note) { col3.appendChild(el('br')); } col3.appendChild(sd); }
   col3.appendChild(el('br')); col3.appendChild(el('a', { href: '#main', text: 'Back to top ↑' }));
-  app.appendChild(el('footer', {}, [el('div', { class: 'wrap cols' }, [col1, col2, col3])]));
+  var tp = C.tip || {};
+  var tipBlock = tp.note ? el('div', { class: 'tipnote', id: 'tip-note' }, [el('b', { text: (tp.title || '') + ' ' }), document.createTextNode(tp.note)]) : null;
+  app.appendChild(el('footer', {}, [el('div', { class: 'wrap' }, [el('div', { class: 'cols' }, [col1, col2, col3]), tipBlock])]));
 
   // nav links
   navItems.forEach(function (n) { nav.appendChild(el('a', { href: '#' + n[0], text: n[1] })); });

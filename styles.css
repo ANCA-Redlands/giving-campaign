@@ -175,3 +175,24 @@ footer .social a{margin-right:14px}
 .prose ul{margin:0 0 16px;padding-left:22px;font-size:17.5px;line-height:1.6;max-width:66ch}
 .prose li{margin-bottom:8px}
 .letter-cta{margin-top:22px}
+
+/* 12 Days letter */
+.daily{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:34px;align-items:start;margin-top:8px}
+.daily-kicker{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green-text);margin-bottom:8px}
+.daily h3{font-size:clamp(24px,3.4vw,32px);line-height:1.15;margin:0 0 6px}
+.daily-block{margin:0 0 16px;color:var(--muted);font-size:17px}
+.daily .prose{max-width:none}
+.action-box{margin-top:16px;background:#f0faf4;border:1px solid var(--green);border-left-width:4px;border-radius:12px;padding:14px 18px;font-size:17px;line-height:1.5}
+.action-box b{color:var(--green-text);text-transform:uppercase;letter-spacing:.05em;font-size:13px;margin-right:4px}
+.daily-fig{margin:0}
+.daily-fig img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.daily-letter{margin-top:28px}
+.daily-letter .prose{margin-top:6px}
+@media (max-width:800px){.daily{grid-template-columns:1fr;gap:22px}.daily-fig{order:-1}}
+/* tip note */
+.tip-hint{margin:10px 0 0;font-size:14.5px;color:var(--muted)}
+.tip-hint a{font-weight:700}
+.hero .tip-hint{color:#c9dcec}
+.hero .tip-hint a{color:#fff}
+footer .tipnote{margin-top:26px;padding-top:20px;border-top:1px solid rgba(255,255,255,.18);max-width:86ch;line-height:1.55}
+footer .tipnote b{color:#fff}
