@@ -62,7 +62,7 @@ window.CAMPAIGN = {
     heading: 'Why we\u2019re asking',
     // Giving Tuesday letter from Linda. Set enabled to false after Tuesday and the two paragraphs below show again.
     letter: {
-      enabled: true,
+      enabled: false,
       visibleBlocks: 3,           // paragraphs shown before "Read the full letter"
       moreLabel: 'Read the full letter',
       button: 'Donate here for a more resilient Redlands',
